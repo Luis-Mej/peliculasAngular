@@ -1,0 +1,24 @@
+<p>formulario-generico works!</p>
+
+<form [formGroup]="form">
+  <mat-form-field>
+    <mat-label>Nombre de Pelicula</mat-label>
+    <input matInput [formControl]="form.controls.nombrePelicula" />
+    <mat-error>{{obtenerErrorCampoNombre()}}</mat-error>
+  </mat-form-field>
+
+  <mat-form-field>
+    <mat-label>Descripción</mat-label>
+    <input matInput [formControl]="form.controls.descripcion" />
+  </mat-form-field>
+
+  <mat-form-field>
+    <mat-label>Poster</mat-label>
+    <input matInput [formControl]="form.controls.poster" />
+  </mat-form-field>
+
+
+  <button matButton="filled" (click)="guardarBaseDatos()" [disabled]="form.invalid">
+    Guardar Cambios</button>
+  <button matButton="filled" style="margin-left:10px;" routerLink="['/peliculas']">Cancelar</button>
+</form>

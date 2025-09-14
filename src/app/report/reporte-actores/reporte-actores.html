@@ -1,0 +1,31 @@
+<button type="button" class="btn btn-danger" (click)="exportarPDF()">Descargar PDF</button>
+
+<div id="contenido">
+  <div>
+    <h1 style="text-align: center">Reporte de Actores</h1>
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th scope="col">Id</th>
+          <th scope="col">Nombre</th>
+          <th scope="col">Edad</th>
+          <th scope="col">Nacionalidad</th>
+          <th scope="col">Película</th>
+          <th scope="col">Personaje</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (actor of listaData; track actor.id) {
+          <tr>
+            <td>{{ actor.id }}</td>
+            <td>{{ actor.nombre }}</td>
+            <td>{{ actor.edad }}</td>
+            <td>{{ actor.nacionalidad }}</td>
+            <td>{{ actor.pelicula }}</td>
+            <td>{{ actor.personaje }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

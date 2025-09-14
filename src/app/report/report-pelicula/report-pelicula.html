@@ -1,0 +1,31 @@
+<button type="button" class="btn btn-danger" (click)="exportarPDF()">Descargar PDF </button>
+
+<div id="contenido">
+<div>
+  <h1 style="text-align: center">Reporte de Películas</h1>
+<table class="table">
+  <thead>
+    <tr>
+      <th scope="col">Id</th>
+      <th scope="col">Película</th>
+      <th scope="col">Descripción</th>
+      <th scope="col">Póster</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (item of listaData; track item.id) {
+      <tr>
+        <th scope="row">{{ item.id }}</th>
+        <td>{{ item.nombrePelicula }}</td>
+        <td>{{ item.descripcion }}</td>
+        <td style="max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{item.poster}}</td>
+        <td><img src=" {item.poster} " alt="Póster de {{ item.nombrePelicula }}" width="100"></td>
+      </tr>
+    }
+  </tbody>
+</table>
+
+<div>
+
+
+</div>
